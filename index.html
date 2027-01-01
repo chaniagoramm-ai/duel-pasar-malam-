@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#07061a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Duel Pasar Malam">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+
+<title>Duel Pasar Malam</title>
+<meta name="claude:search" content="Game aksi 2D Duel Pasar Malam dengan mode pertarungan melawan komputer atau dua pemain, petualangan platformer, dan dunia jelajah 3D. Pemain memilih karakter, melompat, menyerang, memakai jurus, mengumpulkan koin, dan melawan boss lewat tombol sentuh atau keyboard.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<div id="rs"><div class="rs-fx" aria-hidden="true"><u></u><u></u><s style="--x:18%;--y:26%;--c:#ff5f9d;--d:.5s"></s><s style="--x:80%;--y:22%;--c:#4de8ff;--d:1s"></s><s style="--x:72%;--y:70%;--c:#ffd978;--d:1.5s"></s><s style="--x:24%;--y:72%;--c:#a855ff;--d:1.9s"></s><i style="--x:6%;--d:0s;--t:3.2s"></i><i style="--x:17%;--d:.9s;--t:4s"></i><i style="--x:29%;--d:.3s;--t:3.6s"></i><i style="--x:41%;--d:1.4s;--t:4.4s"></i><i style="--x:57%;--d:.6s;--t:3.4s"></i><i style="--x:68%;--d:1.7s;--t:4.2s"></i><i style="--x:81%;--d:.2s;--t:3.8s"></i><i style="--x:92%;--d:1.1s;--t:3.3s"></i></div><div class="rs-ring"><b>R</b></div><h2><span>RAMM</span> <span>STUDIO</span></h2><p>mempersembahkan</p><small>Ketuk untuk mulai</small></div>
+<canvas id="c" width="1280" height="720" aria-label="Arena pertarungan"></canvas>
+<div id="menu" data-s="home">
+<section id="home"><h1>Duel Pasar Malam</h1><button data-go="pick">⚔️ Play</button><button data-go="set">⚙️ Opsi</button></section>
+<section id="pick"><div id="info"></div><div id="sel"></div><div id="match" class="opts"></div><div class="row"><button data-go="home">Kembali</button><button id="go">Mulai tarung</button></div></section>
+<section id="set"><h2>Opsi</h2><div id="opt" class="opts"></div><button data-go="home">Kembali</button></section>
+<section id="end"><h2 id="endT"></h2><div id="endBox"><canvas id="endP" width="192" height="208"></canvas><table id="endS"></table></div><div class="row"><button id="again">Tarung lagi</button><button data-go="pick">Ganti petarung</button><button data-go="home">Menu</button></div></section>
+</div>
+<button id="pz" aria-label="Jeda">❚❚</button><div id="pm" hidden><button id="res">Lanjut</button><button id="quit">Ke menu</button></div>
+<div id="lc" class="ctl"><div id="joy" aria-label="Joystick"><i></i></div><button data-k="up" id="up"><b>⏫</b><span>Lompat</span></button></div>
+<div id="rc" class="ctl"><button data-k="atk" id="atk"><b>👊</b><span>Serang</span></button><button data-k="s1" id="s1"><b>🦵</b><span>Skill 1</span></button><button data-k="s2" id="s2"><b>💨</b><span>Skill 2</span></button><button data-k="s3" id="s3" hidden></button><button data-k="special" id="special"><b>🔥</b><span>Ultimate</span></button><button data-k="dim" id="dim" hidden></button><button data-k="domain" id="domain" hidden></button><button data-k="block" id="block"><b>🛡️</b><span>Bertahan</span></button></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="game.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => {
+      console.error("Service worker gagal didaftarkan:", err);
+    });
+  });
+}
+</script>
+</body>
+</html>
